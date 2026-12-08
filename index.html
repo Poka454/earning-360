@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Earning 360</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        body { font-family: Arial, sans-serif; background: #0f172a; color: white; margin: 0; padding: 15px; text-align: center; }
+        .header { background: #1e293b; padding: 15px; border-radius: 15px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .balance-box { background: linear-gradient(135deg, #3b82f6, #8b5cf6); padding: 20px; border-radius: 15px; margin-bottom: 20px; }
+        .balance-box h1 { margin: 5px 0; font-size: 32px; }
+        .card { background: #1e293b; padding: 15px; border-radius: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .btn { background: #10b981; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px; }
+        .btn:disabled { background: #64748b; }
+        .nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #1e293b; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #334155; }
+        .nav button { background: none; border: none; color: #94a3b8; font-size: 14px; font-weight: bold; }
+        .nav button.active { color: #38bdf8; }
+        .section { display: none; padding-bottom: 70px; }
+        .section.active { display: block; }
+        input, select { width: 90%; padding: 12px; margin: 8px 0; border-radius: 8px; border: none; background: #334155; color: white; }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h3 id="userName" style="margin:0;">স্বাগতম!</h3>
+        <small id="userId" style="color:#94a3b8;">ID: Loading...</small>
+    </div>
+
+    <div class="balance-box">
+        <small>আপনার বর্তমান ব্যালেন্স</small>
+        <h1><span id="points">0</span> PTS</h1>
+        <small>১০০০ পয়েন্ট = ১০ টাকা</small>
+    </div>
+
+    <!-- Home / Tasks Section -->
+    <div id="homeSec" class="section active">
+        <div class="card">
+            <div style="text-align:left;">
+                <b>🎬 ভিডিও অ্যাড দেখুন</b><br>
+                <small style="color:#94a3b8;">প্রতি অ্যাডে +৫০ পয়েন্ট (আজ: <span id="adCount">0</span>/20)</small>
+            </div>
+            <button class="btn" id="watchBtn" onclick="watchAd()">Watch Ad</button>
+        </div>
+
+        <div class="card">
+            <div style="text-align:left;">
+                <b>🎁 ডেইলি বোনাস</b><br>
+                <small style="color:#94a3b8;">প্রতিদিন ফ্রি +১০০ পয়েন্ট</small>
+            </div>
+            <button class="btn" id="dailyBtn" onclick="claimDaily()">Claim</button>
+        </div>
+
+        <div class="card">
+            <div style="text-align:left;">
+                <b>📢 অফিসিয়াল চ্যানেল</b><br>
+                <small style="color:#94a3b8;">পেমেন্ট প্রুফ দেখতে জয়েন করুন</small>
+            </div>
+            <button class="btn" onclick="joinChannel()">Join</button>
+        </div>
+    </div>
+
+    <!-- Refer Section -->
+    <div id="referSec" class="section">
+        <div class="header">
+            <h3>👥 রেফার করে আয় করুন</h3>
+            <p style="color:#94a3b8; font-size:14px;">প্রতি সফল রেফারে পাবেন ২০০ পয়েন্ট বোনাস!</p>
+            <input type="text" id="refLink" readonly value="Loading...">
+            <button class="btn" onclick="copyRef()" style="width:95%; margin-top:10px;">লিংক কপি করুন</button>
+        </div>
+    </div>
+
+    <!-- Withdraw Section -->
+    <div id="withdrawSec" class="section">
+        <div class="header">
+            <h3>💸 টাকা উত্তোলন (Withdraw)</h3>
+            <p style="color:#94a3b8; font-size:13px;">মিনিমাম উইথড্র: ১০০০ পয়েন্ট</p>
+            <select id="method">
+                <option value="bKash">bKash (বিকাশ)</option>
+                <option value="Nagad">Nagad (নগদ)</option>
+                <option value="TON">TON Wallet</option>
+            </select>
+            <input type="text" id="accountNum" placeholder="আপনার নম্বর বা ওয়ালেট দিন">
+            <input type="number" id="amount" placeholder="পয়েন্টের পরিমাণ (যেমন: 1000)">
+            <button class="btn" onclick="requestWithdraw()" style="width:95%; margin-top:10px;">উইথড্র রিকোয়েস্ট পাঠান</button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="nav">
+        <button class="active" onclick="showTab('homeSec', this)">🏠 হোম</button>
+        <button onclick="showTab('referSec', this)">👥 রেফার</button>
+        <button onclick="showTab('withdrawSec', this)">💸 উইথড্র</button>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        // User Info Setup
+        const user = tg.initDataUnsafe?.user || { id: 12345678, first_name: "Test User" };
+        document.getElementById('userName').innerText = "স্বাগতম, " + user.first_name;
+        document.getElementById('userId').innerText = "ID: " + user.id;
+        document.getElementById('refLink').value = "https://t.me" + user.id;
+
+        // Local Storage Data (Firebase যুক্ত করার আগে টেস্ট করার জন্য)
+        let points = parseInt(localStorage.getItem('pts_' + user.id)) || 0;
+        let adsWatched = parseInt(localStorage.getItem('ads_' + user.id)) || 0;
+        updateUI();
+
+        function updateUI() {
+            document.getElementById('points').innerText = points;
+            document.getElementById('adCount').innerText = adsWatched;
+        }
+
+        function showTab(secId, btn) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById(secId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        function watchAd() {
+            if (adsWatched >= 20) {
+                alert("আজকের অ্যাড লিমিট শেষ! আগামীকাল আবার চেষ্টা করুন।");
+                return;
+            }
+            // এখানে পরবর্তীতে Monetag Ad কোড বসবে
+            alert("অ্যাড লোড হচ্ছে... (Monetag যুক্ত করার পর এখানে আসল অ্যাড চলবে)");
+            points += 50;
+            adsWatched += 1;
+            localStorage.setItem('pts_' + user.id, points);
+            localStorage.setItem('ads_' + user.id, adsWatched);
+            updateUI();
+        }
+
+        function claimDaily() {
+            if (localStorage.getItem('daily_' + user.id) === new Date().toDateString()) {
+                alert("আপনি আজকের বোনাস ইতিমধ্যে নিয়েছেন!");
+                return;
+            }
+            points += 100;
+            localStorage.setItem('pts_' + user.id, points);
+            localStorage.setItem('daily_' + user.id, new Date().toDateString());
+            updateUI();
+            alert("অভিনন্দন! ১০০ পয়েন্ট বোনাস পেয়েছেন।");
+        }
+
+        function joinChannel() {
+            tg.openTelegramLink("https://t.me"); // আপনার চ্যানেল লিংক দিবেন
+        }
+
+        function copyRef() {
+            const copyText = document.getElementById("refLink");
+            copyText.select();
+            navigator.clipboard.writeText(copyText.value);
+            alert("রেফার লিংক কপি হয়েছে!");
+        }
+
+        function requestWithdraw() {
+            const num = document.getElementById('accountNum').value;
+            const amt = parseInt(document.getElementById('amount').value);
+            if (!num || !amt || amt < 1000) {
+                alert("সঠিক নম্বর এবং কমপক্ষে ১০০০ পয়েন্ট দিন!");
+                return;
+            }
+            if (amt > points) {
+                alert("আপনার পর্যাপ্ত পয়েন্ট নেই!");
+                return;
+            }
+            points -= amt;
+            localStorage.setItem('pts_' + user.id, points);
+            updateUI();
+            alert("আপনার উইথড্র রিকোয়েস্ট সফলভাবে পাঠানো হয়েছে!");
+        }
+    </script>
+</body>
+  </html>
+  
