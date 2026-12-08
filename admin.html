@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Earning 360</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #0f172a; color: white; padding: 15px; margin: 0; }
+        .box { background: #1e293b; padding: 15px; border-radius: 12px; margin-bottom: 15px; }
+        input { width: 92%; padding: 10px; margin: 8px 0; border-radius: 8px; border: none; background: #334155; color: white; }
+        .btn { background: #3b82f6; color: white; border: none; padding: 10px 15px; border-radius: 8px; font-weight: bold; width: 100%; margin-top: 5px; }
+        .stats { display: flex; gap: 10px; }
+        .stat-card { flex: 1; background: #334155; padding: 15px; border-radius: 10px; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div id="loginBox" class="box" style="margin-top:50px;">
+        <h2 style="text-align:center;">🔐 Admin Login</h2>
+        <input type="password" id="adminPass" placeholder="অ্যাডমিন পাসওয়ার্ড দিন (ডিফল্ট: 12345)">
+        <button class="btn" onclick="checkLogin()">লগইন করুন</button>
+    </div>
+
+    <div id="panel" style="display:none;">
+        <h2>⚙️ Admin Control Panel</h2>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <small>মোট ইউজার</small>
+                <h2 id="totalUsers">0</h2>
+            </div>
+            <div class="stat-card">
+                <small>পেন্ডিং উইথড্র</small>
+                <h2 id="pendingWithdraw">0</h2>
+            </div>
+        </div>
+
+        <div class="box" style="margin-top:15px;">
+            <h3>🎛️ অ্যাপ সেটিংস</h3>
+            <label>প্রতি অ্যাড রিওয়ার্ড (Points):</label>
+            <input type="number" id="rewardSet" value="50">
+            <label>দৈনিক অ্যাড লিমিট:</label>
+            <input type="number" id="limitSet" value="20">
+            <button class="btn" style="background:#10b981;" onclick="alert('সেটিংস সেভ হয়েছে! (Firebase যুক্ত করলে লাইভ কাজ করবে)')">সেটিংস সেভ করুন</button>
+        </div>
+
+        <div class="box">
+            <h3>💸 উইথড্র রিকোয়েস্ট লিস্ট</h3>
+            <p style="color:#94a3b8; font-size:14px;">Firebase ডাটাবেস যুক্ত করার পর এখানে ইউজারদের bKash/Nagad রিকোয়েস্ট দেখাবে এবং Approve/Reject বাটন থাকবে।</p>
+        </div>
+    </div>
+
+    <script>
+        function checkLogin() {
+            const pass = document.getElementById('adminPass').value;
+            if (pass === "12345") { // পাসওয়ার্ড পরিবর্তন করতে পারেন
+                document.getElementById('loginBox').style.display = 'none';
+                document.getElementById('panel').style.display = 'block';
+            } else {
+                alert("ভুল পাসওয়ার্ড!");
+            }
+        }
+    </script>
+</body>
+</html>
