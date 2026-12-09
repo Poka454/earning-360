@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Earning 360</title>
+    <title>Earning With 360</title>
     <script src="https://telegram.org"></script>
+    <script src='https://libtl.com' data-zone='12455891' data-sdk='show_12455891'></script>
     <style>
         body { font-family: Arial, sans-serif; background: #0f172a; color: white; margin: 0; padding: 15px; text-align: center; }
         .header { background: #1e293b; padding: 15px; border-radius: 15px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
@@ -12,7 +13,7 @@
         .balance-box h1 { margin: 5px 0; font-size: 32px; }
         .card { background: #1e293b; padding: 15px; border-radius: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
         .btn { background: #10b981; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 14px; }
-        .btn:disabled { background: #64748b; }
+        .btn:disabled { background: #64748b; cursor: not-allowed; }
         .nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #1e293b; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #334155; }
         .nav button { background: none; border: none; color: #94a3b8; font-size: 14px; font-weight: bold; }
         .nav button.active { color: #38bdf8; }
@@ -99,12 +100,18 @@
         tg.expand();
 
         // User Info Setup
-        const user = tg.initDataUnsafe?.user || { id: 12345678, first_name: "Test User" };
+        const user = tg.initDataUnsafe?.user || { id: 12345678, first_name: "User" };
         document.getElementById('userName').innerText = "স্বাগতম, " + user.first_name;
         document.getElementById('userId').innerText = "ID: " + user.id;
         document.getElementById('refLink').value = "https://t.me" + user.id;
 
-        // Local Storage Data (Firebase যুক্ত করার আগে টেস্ট করার জন্য)
+        // Reset daily ad count if new day
+        const today = new Date().toDateString();
+        if (localStorage.getItem('adDate_' + user.id) !== today) {
+            localStorage.setItem('ads_' + user.id, 0);
+            localStorage.setItem('adDate_' + user.id, today);
+        }
+
         let points = parseInt(localStorage.getItem('pts_' + user.id)) || 0;
         let adsWatched = parseInt(localStorage.getItem('ads_' + user.id)) || 0;
         updateUI();
@@ -126,29 +133,48 @@
                 alert("আজকের অ্যাড লিমিট শেষ! আগামীকাল আবার চেষ্টা করুন।");
                 return;
             }
-            // এখানে পরবর্তীতে Monetag Ad কোড বসবে
-            alert("অ্যাড লোড হচ্ছে... (Monetag যুক্ত করার পর এখানে আসল অ্যাড চলবে)");
-            points += 50;
-            adsWatched += 1;
-            localStorage.setItem('pts_' + user.id, points);
-            localStorage.setItem('ads_' + user.id, adsWatched);
-            updateUI();
+            
+            const btn = document.getElementById('watchBtn');
+            btn.disabled = true;
+            btn.innerText = "Loading...";
+
+            // Monetag Rewarded Interstitial Ad Call
+            if (typeof show_12455891 === 'function') {
+                show_12455891().then(() => {
+                    // ইউজার পুরো অ্যাড দেখলে পয়েন্ট যোগ হবে
+                    points += 50;
+                    adsWatched += 1;
+                    localStorage.setItem('pts_' + user.id, points);
+                    localStorage.setItem('ads_' + user.id, adsWatched);
+                    updateUI();
+                    alert("অভিনন্দন! অ্যাড দেখার জন্য +৫০ পয়েন্ট যোগ হয়েছে।");
+                }).catch((e) => {
+                    alert("অ্যাড লোড হতে সমস্যা হয়েছে বা আপনি অ্যাডটি কেটে দিয়েছেন। আবার চেষ্টা করুন।");
+                }).finally(() => {
+                    btn.disabled = false;
+                    btn.innerText = "Watch Ad";
+                });
+            } else {
+                alert("অ্যাড লোড হচ্ছে, কয়েক সেকেন্ড অপেক্ষা করে আবার ক্লিক করুন।");
+                btn.disabled = false;
+                btn.innerText = "Watch Ad";
+            }
         }
 
         function claimDaily() {
-            if (localStorage.getItem('daily_' + user.id) === new Date().toDateString()) {
+            if (localStorage.getItem('daily_' + user.id) === today) {
                 alert("আপনি আজকের বোনাস ইতিমধ্যে নিয়েছেন!");
                 return;
             }
             points += 100;
             localStorage.setItem('pts_' + user.id, points);
-            localStorage.setItem('daily_' + user.id, new Date().toDateString());
+            localStorage.setItem('daily_' + user.id, today);
             updateUI();
             alert("অভিনন্দন! ১০০ পয়েন্ট বোনাস পেয়েছেন।");
         }
 
         function joinChannel() {
-            tg.openTelegramLink("https://t.me"); // আপনার চ্যানেল লিংক দিবেন
+            tg.openTelegramLink("https://t.me"); // এখানে আপনার টেলিগ্রাম চ্যানেলের লিংক বসাবেন
         }
 
         function copyRef() {
@@ -176,5 +202,4 @@
         }
     </script>
 </body>
-  </html>
-  
+</html>
