@@ -9,18 +9,18 @@
     <style>
         body { font-family: Arial, sans-serif; background: #0f172a; color: white; margin: 0; padding: 15px; text-align: center; }
         .header { background: #1e293b; padding: 15px; border-radius: 15px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
-        .badge-free { background: #475569; padding: 3px 10px; border-radius: 20px; font-size: 12px; }
-        .badge-pro { background: linear-gradient(90deg, #f59e0b, #d97706); color: #000; font-weight: bold; padding: 3px 10px; border-radius: 20px; font-size: 12px; }
+        .badge-free { background: #475569; padding: 4px 10px; border-radius: 20px; font-size: 11px; }
+        .badge-pro { background: linear-gradient(90deg, #f59e0b, #d97706); color: #000; font-weight: bold; padding: 4px 10px; border-radius: 20px; font-size: 11px; }
         .balance-box { background: linear-gradient(135deg, #3b82f6, #8b5cf6); padding: 20px; border-radius: 15px; margin-bottom: 18px; }
         .balance-box h1 { margin: 5px 0; font-size: 32px; }
         .card { background: #1e293b; padding: 15px; border-radius: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
         .btn { background: #10b981; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; }
         .btn-pro { background: linear-gradient(90deg, #f59e0b, #ea580c); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; width: 95%; margin-top: 10px; font-size: 15px; }
         .btn:disabled { background: #64748b; }
-        .nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #1e293b; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #334155; }
-        .nav button { background: none; border: none; color: #94a3b8; font-size: 12px; font-weight: bold; }
+        .nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #1e293b; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #334155; z-index: 99; }
+        .nav button { background: none; border: none; color: #94a3b8; font-size: 12px; font-weight: bold; cursor: pointer; }
         .nav button.active { color: #38bdf8; }
-        .section { display: none; padding-bottom: 75px; }
+        .section { display: none; padding-bottom: 80px; }
         .section.active { display: block; }
         input, select { width: 90%; padding: 12px; margin: 8px 0; border-radius: 8px; border: none; background: #334155; color: white; }
         .pro-banner { background: linear-gradient(135deg, #b45309, #78350f); border: 1px solid #f59e0b; padding: 12px; border-radius: 12px; margin-bottom: 15px; }
@@ -45,7 +45,6 @@
         <small>১০০০ Coins = ১০ টাকা</small>
     </div>
 
-    <!-- Home / Tasks Section -->
     <div id="homeSec" class="section active">
         <div id="upgradePrompt" class="pro-banner">
             <b>👑 Pro মেম্বার হলে প্রতি অ্যাডে ×2 Coins!</b><br>
@@ -78,7 +77,6 @@
         </div>
     </div>
 
-    <!-- Pro Membership Purchase Section -->
     <div id="proSec" class="section">
         <div class="header">
             <h3 style="color:#fbbf24; margin-top:0;">👑 Pro Membership কিনুন</h3>
@@ -101,7 +99,7 @@
             
             <div style="background:#334155; padding:10px; border-radius:8px; font-size:13px; margin:5px 0;">
                 পেমেন্ট নম্বর/ওয়ালেট:<br>
-                <b id="adminPayAddress" style="color:#38bdf8; font-size:15px;">01700000000</b>
+                <b id="adminPayAddress" style="color:#38bdf8; font-size:15px;">01700000000 (bKash Personal)</b>
             </div>
 
             <input type="text" id="senderInfo" placeholder="আপনার নম্বর বা ওয়ালেট এড্রেস">
@@ -110,7 +108,6 @@
         </div>
     </div>
 
-    <!-- Refer Section -->
     <div id="referSec" class="section">
         <div class="header">
             <h3>👥 রেফার করে আয় করুন</h3>
@@ -120,7 +117,6 @@
         </div>
     </div>
 
-    <!-- Withdraw Section -->
     <div id="withdrawSec" class="section">
         <div class="header">
             <h3>💸 টাকা উত্তোলন (Withdraw)</h3>
@@ -136,7 +132,6 @@
         </div>
     </div>
 
-    <!-- Profile Section -->
     <div id="profileSec" class="section">
         <div class="header">
             <div style="width:60px; height:60px; background:#3b82f6; border-radius:50%; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:bold;" id="avatarLetter">U</div>
@@ -153,7 +148,6 @@
         </div>
     </div>
 
-    <!-- Bottom Navigation -->
     <div class="nav">
         <button id="navHome" class="active" onclick="showTab('homeSec', this)">🏠 হোম</button>
         <button id="navPro" onclick="showTab('proSec', this)">👑 Pro</button>
@@ -163,12 +157,11 @@
     </div>
 
     <script>
-        var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+        var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
         if (tg) { tg.expand(); }
 
         var user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : { id: 12345678, first_name: "Member" };
         
-        // User Data Load
         var today = new Date().toDateString();
         if (localStorage.getItem('adDate_' + user.id) !== today) {
             localStorage.setItem('ads_' + user.id, 0);
@@ -177,4 +170,6 @@
 
         var isPro = localStorage.getItem('isPro_' + user.id) === 'true';
         var coins = parseInt(localStorage.getItem('coins_' + user.id)) || 0;
-                
+        var adsWatched = parseInt(localStorage.getItem('ads_' + user.id)) || 0;
+        var totalAds = parseInt(localStorage.getItem('totalAds_' + user.id)) || 0;
+        
