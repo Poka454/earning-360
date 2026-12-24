@@ -1,175 +1,206 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>Earning With 360</title>
-    <script src="https://telegram.org"></script>
-    <script src="https://libtl.com" data-zone="12455891" data-sdk="show_12455891"></script>
-    <style>
-        body { font-family: Arial, sans-serif; background: #0f172a; color: white; margin: 0; padding: 15px; text-align: center; }
-        .header { background: #1e293b; padding: 15px; border-radius: 15px; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
-        .badge-free { background: #475569; padding: 4px 10px; border-radius: 20px; font-size: 11px; }
-        .badge-pro { background: linear-gradient(90deg, #f59e0b, #d97706); color: #000; font-weight: bold; padding: 4px 10px; border-radius: 20px; font-size: 11px; }
-        .balance-box { background: linear-gradient(135deg, #3b82f6, #8b5cf6); padding: 20px; border-radius: 15px; margin-bottom: 18px; }
-        .balance-box h1 { margin: 5px 0; font-size: 32px; }
-        .card { background: #1e293b; padding: 15px; border-radius: 12px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-        .btn { background: #10b981; color: white; border: none; padding: 10px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 13px; }
-        .btn-pro { background: linear-gradient(90deg, #f59e0b, #ea580c); color: white; border: none; padding: 12px; border-radius: 8px; font-weight: bold; width: 95%; margin-top: 10px; font-size: 15px; }
-        .btn:disabled { background: #64748b; }
-        .nav { position: fixed; bottom: 0; left: 0; width: 100%; background: #1e293b; display: flex; justify-content: space-around; padding: 12px 0; border-top: 1px solid #334155; z-index: 99; }
-        .nav button { background: none; border: none; color: #94a3b8; font-size: 12px; font-weight: bold; cursor: pointer; }
-        .nav button.active { color: #38bdf8; }
-        .section { display: none; padding-bottom: 80px; }
-        .section.active { display: block; }
-        input, select { width: 90%; padding: 12px; margin: 8px 0; border-radius: 8px; border: none; background: #334155; color: white; }
-        .pro-banner { background: linear-gradient(135deg, #b45309, #78350f); border: 1px solid #f59e0b; padding: 12px; border-radius: 12px; margin-bottom: 15px; }
-        .profile-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #334155; font-size: 14px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Earning With 360</title>
+<style>
+body{font-family:Arial,sans-serif;background:#0f172a;color:#fff;margin:0;padding:15px;text-align:center}
+.header{background:#1e293b;padding:15px;border-radius:15px;margin-bottom:15px;box-shadow:0 4px 10px rgba(0,0,0,0.3)}
+.badge-free{background:#475569;padding:4px 10px;border-radius:20px;font-size:11px}
+.badge-pro{background:linear-gradient(90deg,#f59e0b,#d97706);color:#000;font-weight:bold;padding:4px 10px;border-radius:20px;font-size:11px}
+.balance-box{background:linear-gradient(135deg,#3b82f6,#8b5cf6);padding:20px;border-radius:15px;margin-bottom:18px}
+.balance-box h1{margin:5px 0;font-size:32px}
+.card{background:#1e293b;padding:15px;border-radius:12px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.btn{background:#10b981;color:#fff;border:none;padding:10px 16px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:13px}
+.btn-pro{background:linear-gradient(90deg,#f59e0b,#ea580c);color:#fff;border:none;padding:12px;border-radius:8px;font-weight:bold;width:95%;margin-top:10px;font-size:15px}
+.btn:disabled{background:#64748b}
+.nav{position:fixed;bottom:0;left:0;width:100%;background:#1e293b;display:flex;justify-content:space-around;padding:12px 0;border-top:1px solid #334155;z-index:99}
+.nav button{background:none;border:none;color:#94a3b8;font-size:12px;font-weight:bold;cursor:pointer}
+.nav button.active{color:#38bdf8}
+.section{display:none;padding-bottom:80px}
+.section.active{display:block}
+input,select{width:90%;padding:12px;margin:8px 0;border-radius:8px;border:none;background:#334155;color:#fff}
+.pro-banner{background:linear-gradient(135deg,#b45309,#78350f);border:1px solid #f59e0b;padding:12px;border-radius:12px;margin-bottom:15px}
+.profile-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #334155;font-size:14px}
+</style>
 </head>
 <body>
 
-    <div class="header">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div style="text-align:left;">
-                <h3 id="userName" style="margin:0;">স্বাগতম!</h3>
-                <small id="userId" style="color:#94a3b8;">ID: Loading...</small>
-            </div>
-            <span id="planBadge" class="badge-free">FREE USER</span>
-        </div>
+<div class="header">
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <div style="text-align:left;">
+      <h3 id="userName" style="margin:0;">স্বাগতম!</h3>
+      <small id="userId" style="color:#94a3b8;">ID: Loading...</small>
     </div>
+    <span id="planBadge" class="badge-free">FREE USER</span>
+  </div>
+</div>
 
-    <div class="balance-box">
-        <small>আপনার বর্তমান ব্যালেন্স</small>
-        <h1>🪙 <span id="coins">0</span> Coins</h1>
-        <small>১০০০ Coins = ১০ টাকা</small>
+<div class="balance-box">
+  <small>আপনার বর্তমান ব্যালেন্স</small>
+  <h1>🪙 <span id="coins">0</span> Coins</h1>
+  <small>১০০০ Coins = ১০ টাকা</small>
+</div>
+
+<div id="homeSec" class="section active">
+  <div id="upgradePrompt" class="pro-banner">
+    <b>👑 Pro মেম্বার হলে প্রতি অ্যাডে ×2 Coins!</b><br>
+    <small style="color:#fde68a;">ফ্রি ইউজার: 50 Coins | Pro ইউজার: 100 Coins</small><br>
+    <button class="btn" style="background:#f59e0b;color:#000;margin-top:8px;" onclick="goProTab()">Upgrade to Pro 🚀</button>
+  </div>
+  <div class="card">
+    <div style="text-align:left;">
+      <b>🎬 ভিডিও অ্যাড দেখুন</b><br>
+      <small style="color:#94a3b8;">প্রতি অ্যাডে +<span id="perAdCoin">50</span> Coins (আজ: <span id="adCount">0</span>/<span id="maxAdLimit">20</span>)</small>
     </div>
-
-    <div id="homeSec" class="section active">
-        <div id="upgradePrompt" class="pro-banner">
-            <b>👑 Pro মেম্বার হলে প্রতি অ্যাডে ×2 Coins!</b><br>
-            <small style="color:#fde68a;">ফ্রি ইউজার: 50 Coins | Pro ইউজার: 100 Coins</small><br>
-            <button class="btn" style="background:#f59e0b; color:#000; margin-top:8px;" onclick="goProTab()">Upgrade to Pro 🚀</button>
-        </div>
-
-        <div class="card">
-            <div style="text-align:left;">
-                <b>🎬 ভিডিও অ্যাড দেখুন</b><br>
-                <small style="color:#94a3b8;">প্রতি অ্যাডে +<span id="perAdCoin">50</span> Coins (আজ: <span id="adCount">0</span>/<span id="maxAdLimit">20</span>)</small>
-            </div>
-            <button class="btn" id="watchBtn" onclick="watchAd()">Watch Ad</button>
-        </div>
-
-        <div class="card">
-            <div style="text-align:left;">
-                <b>🎁 ডেইলি বোনাস</b><br>
-                <small style="color:#94a3b8;">প্রতিদিন ফ্রি +<span id="dailyCoinText">100</span> Coins</small>
-            </div>
-            <button class="btn" id="dailyBtn" onclick="claimDaily()">Claim</button>
-        </div>
-
-        <div class="card">
-            <div style="text-align:left;">
-                <b>📢 অফিসিয়াল চ্যানেল</b><br>
-                <small style="color:#94a3b8;">পেমেন্ট প্রুফ দেখতে জয়েন করুন</small>
-            </div>
-            <button class="btn" onclick="joinChannel()">Join</button>
-        </div>
+    <button class="btn" id="watchBtn" onclick="watchAd()">Watch Ad</button>
+  </div>
+  <div class="card">
+    <div style="text-align:left;">
+      <b>🎁 ডেইলি বোনাস</b><br>
+      <small style="color:#94a3b8;">প্রতিদিন ফ্রি +<span id="dailyCoinText">100</span> Coins</small>
     </div>
-
-    <div id="proSec" class="section">
-        <div class="header">
-            <h3 style="color:#fbbf24; margin-top:0;">👑 Pro Membership কিনুন</h3>
-            <p style="font-size:13px; color:#cbd5e1; text-align:left;">
-                ✅ প্রতি অ্যাডে <b>×2 Coins (100 Coins)</b><br>
-                ✅ ডেইলি অ্যাড লিমিট <b>৫০টি</b><br>
-                ✅ ডেইলি বোনাস <b>×2 (200 Coins)</b><br>
-                ✅ ফাস্ট উইথড্র এপ্রুভাল
-            </p>
-            <div style="background:#0f172a; padding:10px; border-radius:8px; margin:10px 0;">
-                <b>প্যাকেজ মূল্য: ১০০ টাকা / ১ USDT</b><br>
-                <small style="color:#94a3b8;">মেয়াদ: ৩০ দিন</small>
-            </div>
-
-            <select id="proPayMethod" onchange="updatePayNumber()">
-                <option value="bKash">bKash (বিকাশ Personal)</option>
-                <option value="Nagad">Nagad (নগদ Personal)</option>
-                <option value="Crypto">Crypto (TON / USDT BEP20)</option>
-            </select>
-            
-            <div style="background:#334155; padding:10px; border-radius:8px; font-size:13px; margin:5px 0;">
-                পেমেন্ট নম্বর/ওয়ালেট:<br>
-                <b id="adminPayAddress" style="color:#38bdf8; font-size:15px;">01700000000 (bKash Personal)</b>
-            </div>
-
-            <input type="text" id="senderInfo" placeholder="আপনার নম্বর বা ওয়ালেট এড্রেস">
-            <input type="text" id="trxId" placeholder="Transaction ID (TrxID) দিন">
-            <button class="btn-pro" onclick="submitProRequest()">Pro রিকোয়েস্ট পাঠান</button>
-        </div>
+    <button class="btn" id="dailyBtn" onclick="claimDaily()">Claim</button>
+  </div>
+  <div class="card">
+    <div style="text-align:left;">
+      <b>📢 অফিসিয়াল চ্যানেল</b><br>
+      <small style="color:#94a3b8;">পেমেন্ট প্রুফ দেখতে জয়েন করুন</small>
     </div>
+    <button class="btn" onclick="joinChannel()">Join</button>
+  </div>
+</div>
 
-    <div id="referSec" class="section">
-        <div class="header">
-            <h3>👥 রেফার করে আয় করুন</h3>
-            <p style="color:#94a3b8; font-size:14px;">প্রতি সফল রেফারে পাবেন ২০০ Coins বোনাস!</p>
-            <input type="text" id="refLink" readonly value="Loading...">
-            <button class="btn" onclick="copyRef()" style="width:95%; margin-top:10px;">লিংক কপি করুন</button>
-        </div>
+<div id="proSec" class="section">
+  <div class="header">
+    <h3 style="color:#fbbf24;margin-top:0;">👑 Pro Membership কিনুন</h3>
+    <p style="font-size:13px;color:#cbd5e1;text-align:left;">
+      ✅ প্রতি অ্যাডে <b>×2 Coins (100 Coins)</b><br>
+      ✅ ডেইলি অ্যাড লিমিট <b>৫০টি</b><br>
+      ✅ ডেইলি বোনাস <b>×2 (200 Coins)</b><br>
+      ✅ ফাস্ট উইথড্র এপ্রুভাল
+    </p>
+    <div style="background:#0f172a;padding:10px;border-radius:8px;margin:10px 0;">
+      <b>প্যাকেজ মূল্য: ১০০ টাকা / ১ USDT</b><br>
+      <small style="color:#94a3b8;">মেয়াদ: ৩০ দিন</small>
     </div>
-
-    <div id="withdrawSec" class="section">
-        <div class="header">
-            <h3>💸 টাকা উত্তোলন (Withdraw)</h3>
-            <p style="color:#94a3b8; font-size:13px;">মিনিমাম উইথড্র: ১০০০ Coins</p>
-            <select id="method">
-                <option value="bKash">bKash (বিকাশ)</option>
-                <option value="Nagad">Nagad (নগদ)</option>
-                <option value="Crypto">Crypto (TON / USDT)</option>
-            </select>
-            <input type="text" id="accountNum" placeholder="আপনার নম্বর বা ওয়ালেট দিন">
-            <input type="number" id="amount" placeholder="Coins এর পরিমাণ (যেমন: 1000)">
-            <button class="btn" onclick="requestWithdraw()" style="width:95%; margin-top:10px;">উইথড্র রিকোয়েস্ট পাঠান</button>
-        </div>
+    <select id="proPayMethod" onchange="updatePayNumber()">
+      <option value="bKash">bKash (বিকাশ Personal)</option>
+      <option value="Nagad">Nagad (নগদ Personal)</option>
+      <option value="Crypto">Crypto (TON / USDT BEP20)</option>
+    </select>
+    <div style="background:#334155;padding:10px;border-radius:8px;font-size:13px;margin:5px 0;">
+      পেমেন্ট নম্বর/ওয়ালেট:<br>
+      <b id="adminPayAddress" style="color:#38bdf8;font-size:15px;">01700000000 (bKash Personal)</b>
     </div>
+    <input type="text" id="senderInfo" placeholder="আপনার নম্বর বা ওয়ালেট এড্রেস">
+    <input type="text" id="trxId" placeholder="Transaction ID (TrxID) দিন">
+    <button class="btn-pro" onclick="submitProRequest()">Pro রিকোয়েস্ট পাঠান</button>
+  </div>
+</div>
 
-    <div id="profileSec" class="section">
-        <div class="header">
-            <div style="width:60px; height:60px; background:#3b82f6; border-radius:50%; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:bold;" id="avatarLetter">U</div>
-            <h3 id="profName" style="margin:5px 0;">User</h3>
-            <span id="profBadge" class="badge-free">FREE ACCOUNT</span>
-            
-            <div style="margin-top:20px; text-align:left;">
-                <div class="profile-row"><span>টেলিগ্রাম ID:</span> <b id="profId">000000</b></div>
-                <div class="profile-row"><span>বর্তমান ব্যালেন্স:</span> <b>🪙 <span id="profCoins">0</span> Coins</b></div>
-                <div class="profile-row"><span>অ্যাড রেট:</span> <b id="profRate">50 Coins / Ad (1x)</b></div>
-                <div class="profile-row"><span>সর্বমোট দেখা অ্যাড:</span> <b id="profTotalAds">0</b></div>
-                <div class="profile-row" style="border:none;"><span>মোট উইথড্র:</span> <b id="profWithdraw">0 Coins</b></div>
-            </div>
-        </div>
+<div id="referSec" class="section">
+  <div class="header">
+    <h3>👥 রেফার করে আয় করুন</h3>
+    <p style="color:#94a3b8;font-size:14px;">প্রতি সফল রেফারে পাবেন ২০০ Coins বোনাস!</p>
+    <input type="text" id="refLink" readonly value="Loading...">
+    <button class="btn" onclick="copyRef()" style="width:95%;margin-top:10px;">লিংক কপি করুন</button>
+  </div>
+</div>
+
+<div id="withdrawSec" class="section">
+  <div class="header">
+    <h3>💸 টাকা উত্তোলন (Withdraw)</h3>
+    <p style="color:#94a3b8;font-size:13px;">মিনিমাম উইথড্র: ১০০০ Coins</p>
+    <select id="method">
+      <option value="bKash">bKash (বিকাশ)</option>
+      <option value="Nagad">Nagad (নগদ)</option>
+      <option value="Crypto">Crypto (TON / USDT)</option>
+    </select>
+    <input type="text" id="accountNum" placeholder="আপনার নম্বর বা ওয়ালেট দিন">
+    <input type="number" id="amount" placeholder="Coins এর পরিমাণ (যেমন: 1000)">
+    <button class="btn" onclick="requestWithdraw()" style="width:95%;margin-top:10px;">উইথড্র রিকোয়েস্ট পাঠান</button>
+  </div>
+</div>
+
+<div id="profileSec" class="section">
+  <div class="header">
+    <div style="width:60px;height:60px;background:#3b82f6;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:bold;" id="avatarLetter">U</div>
+    <h3 id="profName" style="margin:5px 0;">User</h3>
+    <span id="profBadge" class="badge-free">FREE ACCOUNT</span>
+    <div style="margin-top:20px;text-align:left;">
+      <div class="profile-row"><span>টেলিগ্রাম ID:</span> <b id="profId">000000</b></div>
+      <div class="profile-row"><span>বর্তমান ব্যালেন্স:</span> <b>🪙 <span id="profCoins">0</span> Coins</b></div>
+      <div class="profile-row"><span>অ্যাড রেট:</span> <b id="profRate">50 Coins / Ad (1x)</b></div>
+      <div class="profile-row"><span>সর্বমোট দেখা অ্যাড:</span> <b id="profTotalAds">0</b></div>
+      <div class="profile-row" style="border:none;"><span>মোট উইথড্র:</span> <b id="profWithdraw">0 Coins</b></div>
     </div>
+  </div>
+</div>
 
-    <div class="nav">
-        <button id="navHome" class="active" onclick="showTab('homeSec', this)">🏠 হোম</button>
-        <button id="navPro" onclick="showTab('proSec', this)">👑 Pro</button>
-        <button onclick="showTab('referSec', this)">👥 রেফার</button>
-        <button onclick="showTab('withdrawSec', this)">💸 উইথড্র</button>
-        <button onclick="showTab('profileSec', this)">👤 প্রোফাইল</button>
-    </div>
+<div class="nav">
+  <button id="navHome" class="active" onclick="showTab('homeSec',this)">🏠 হোম</button>
+  <button id="navPro" onclick="showTab('proSec',this)">👑 Pro</button>
+  <button onclick="showTab('referSec',this)">👥 রেফার</button>
+  <button onclick="showTab('withdrawSec',this)">💸 উইথড্র</button>
+  <button onclick="showTab('profileSec',this)">👤 প্রোফাইল</button>
+</div>
 
-    <script>
-        var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
-        if (tg) { tg.expand(); }
+<script>
+// Load Telegram & Monetag Scripts Dynamically
+var s1 = document.createElement('script');
+s1.src = 'https://' + 'telegram.org/js/telegram-web-app.js';
+s1.onload = initApp;
+s1.onerror = initApp;
+document.head.appendChild(s1);
 
-        var user = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) ? tg.initDataUnsafe.user : { id: 12345678, first_name: "Member" };
-        
-        var today = new Date().toDateString();
-        if (localStorage.getItem('adDate_' + user.id) !== today) {
-            localStorage.setItem('ads_' + user.id, 0);
-            localStorage.setItem('adDate_' + user.id, today);
-        }
+var s2 = document.createElement('script');
+s2.src = '//' + 'https://libtl.com';
+s2.setAttribute('data-zone', '12455891');
+s2.setAttribute('data-sdk', 'show_12455891');
+document.head.appendChild(s2);
 
-        var isPro = localStorage.getItem('isPro_' + user.id) === 'true';
-        var coins = parseInt(localStorage.getItem('coins_' + user.id)) || 0;
-        var adsWatched = parseInt(localStorage.getItem('ads_' + user.id)) || 0;
-        var totalAds = parseInt(localStorage.getItem('totalAds_' + user.id)) || 0;
-        
+var user = { id: 12345678, first_name: "Member" };
+var today = new Date().toDateString();
+var isPro = false, coins = 0, adsWatched = 0, totalAds = 0, totalWithdrawn = 0;
+
+function initApp() {
+  var tg = (window.Telegram && window.Telegram.WebApp) ? window.Telegram.WebApp : null;
+  if (tg) {
+    tg.expand();
+    if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+      user = tg.initDataUnsafe.user;
+    }
+  }
+  if (localStorage.getItem('adDate_' + user.id) !== today) {
+    localStorage.setItem('ads_' + user.id, 0);
+    localStorage.setItem('adDate_' + user.id, today);
+  }
+  isPro = localStorage.getItem('isPro_' + user.id) === 'true';
+  coins = parseInt(localStorage.getItem('coins_' + user.id)) || 0;
+  adsWatched = parseInt(localStorage.getItem('ads_' + user.id)) || 0;
+  totalAds = parseInt(localStorage.getItem('totalAds_' + user.id)) || 0;
+  totalWithdrawn = parseInt(localStorage.getItem('totalWithdrawn_' + user.id)) || 0;
+
+  document.getElementById('userName').innerText = "স্বাগতম, " + user.first_name;
+  document.getElementById('userId').innerText = "ID: " + user.id;
+  document.getElementById('profName').innerText = user.first_name;
+  document.getElementById('profId').innerText = user.id;
+  document.getElementById('avatarLetter').innerText = user.first_name.charAt(0).toUpperCase();
+  document.getElementById('refLink').value = "https://" + "t.me/earning360BD_bot/Earning360?startapp=" + user.id;
+  updateUI();
+}
+
+function updateUI() {
+  var r = isPro ? 100 : 50;
+  var m = isPro ? 50 : 20;
+  var d = isPro ? 200 : 100;
+  document.getElementById('coins').innerText = coins;
+  document.getElementById('adCount').innerText = adsWatched;
+  document.getElementById('maxAdLimit').innerText = m;
+  document.getElementById('perAdCoin').innerText = r;
+  document.getElementById('dailyCoinText').innerText = d;
+  document.getElementById('profCoins').innerText = coins;
+  document.getElementById('profTotalAds').innerText = totalAds;
+    
