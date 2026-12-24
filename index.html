@@ -148,19 +148,6 @@ input,select{width:90%;padding:12px;margin:8px 0;border-radius:8px;border:none;b
 </div>
 
 <script>
-// Load Telegram & Monetag Scripts Dynamically
-var s1 = document.createElement('script');
-s1.src = 'https://' + 'telegram.org/js/telegram-web-app.js';
-s1.onload = initApp;
-s1.onerror = initApp;
-document.head.appendChild(s1);
-
-var s2 = document.createElement('script');
-s2.src = '//' + 'https://libtl.com';
-s2.setAttribute('data-zone', '12455891');
-s2.setAttribute('data-sdk', 'show_12455891');
-document.head.appendChild(s2);
-
 var user = { id: 12345678, first_name: "Member" };
 var today = new Date().toDateString();
 var isPro = false, coins = 0, adsWatched = 0, totalAds = 0, totalWithdrawn = 0;
@@ -188,7 +175,7 @@ function initApp() {
   document.getElementById('profName').innerText = user.first_name;
   document.getElementById('profId').innerText = user.id;
   document.getElementById('avatarLetter').innerText = user.first_name.charAt(0).toUpperCase();
-  document.getElementById('refLink').value = "https://" + "t.me/earning360BD_bot/Earning360?startapp=" + user.id;
+  document.getElementById('refLink').value = "https://t.me" + user.id;
   updateUI();
 }
 
@@ -203,4 +190,9 @@ function updateUI() {
   document.getElementById('dailyCoinText').innerText = d;
   document.getElementById('profCoins').innerText = coins;
   document.getElementById('profTotalAds').innerText = totalAds;
-    
+  document.getElementById('profWithdraw').innerText = totalWithdrawn + " Coins";
+  if (isPro) {
+    document.getElementById('planBadge').className = "badge-pro";
+    document.getElementById('planBadge').innerText = "👑 PRO USER (2X)";
+    document.getElementById('profBadge').className = "badge-pro";
+    document.getElementById('profBadge').innerText = "👑 PRO ACCOUNT";
